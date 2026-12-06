@@ -1,0 +1,148 @@
+site:
+    nom: "Symfony dans tous ses états !"
+    createur: "Site créé par {nom} en {annee}"
+
+nav:
+    accueil: "Accueil"
+    marque_pages: "Marque-pages"
+    livres: "Livres"
+    auteurs: "Auteurs"
+    cailloux: "Cailloux"
+    faune: "Faune"
+    flore: "Flore"
+
+form:
+    valider: "Enregistrer"
+    annuler: "Annuler les modifications"
+
+accueil:
+    titre: "Bienvenue sur Symfony dans tous ses états !"
+    intro: "Un site pour apprendre Symfony pas à pas : des marque-pages, des livres et leurs auteurs, et un tour des Cailloux, avec leur faune et leur flore."
+    marque_pages: "Les adresses web à garder sous la main, avec leurs mots-clés."
+    livres: "Les livres de la bibliothèque, classés par titre, et leurs auteurs."
+    cailloux: "Des photos et des textes sur la faune et la flore."
+
+bookmark:
+    titre_rubrique: "Marque-pages"
+    liste:
+        titre: "Mes marque-pages"
+        ajouter: "Ajouter un marque-page"
+        vide: "Aucun marque-page pour le moment."
+    detail:
+        titre: "Détail du marque-page"
+        libelle: "Libellé"
+        valeur: "Valeur"
+        url: "Adresse"
+        cree_le: "Créé le"
+        commentaire: "Commentaire"
+        mots_cles: "Mots-clés"
+        retour: "Retour à la liste"
+        modifier: "Modifier"
+    ajout:
+        titre: "Ajouter un marque-page"
+    edition:
+        titre: "Modifier le marque-page"
+    form:
+        url: "Adresse du site"
+        commentaire: "Commentaire (facultatif)"
+        mots_cles: "Mots-clés"
+
+livre:
+    titre_rubrique: "Livres"
+    liste:
+        titre: "Tous les livres"
+        titre_lettre: "Livres dont le titre commence par {lettre}"
+        ajouter_livre: "Ajouter un livre"
+        ajouter_auteur: "Ajouter un auteur"
+        toutes: "Tous"
+        voir_total: "Voir le nombre total de livres en base"
+        vide: "Aucun livre ne correspond."
+        col_titre: "Titre"
+        col_auteur: "Auteur"
+        col_annee: "Année"
+        col_pages: "Pages"
+    fiche:
+        auteur: "Auteur"
+        annee: "Année de parution"
+        nb_pages: "Nombre de pages"
+        cree_le: "Ajouté le"
+        modifie_le: "Modifié le"
+        retour: "Retour à la liste"
+        modifier: "Modifier"
+    ajout:
+        titre: "Ajouter un livre"
+    edition:
+        titre: "Modifier le livre"
+    ajout_succes:
+        titre: "Livre enregistré"
+        texte: "Le livre a bien été ajouté à la bibliothèque."
+        ajouter_autre: "Ajouter un autre livre"
+    nombre:
+        titre: "Nombre de livres"
+        texte: "{count, plural, =0 {Aucun livre n'est présent en base.} one {# livre est présent en base.} other {# livres sont présents en base.}}"
+    form:
+        titre: "Titre"
+        annee: "Année de parution"
+        nb_pages: "Nombre de pages"
+        auteur: "Auteur"
+        auteur_placeholder: "Choisir un auteur"
+
+auteur:
+    titre_rubrique: "Auteurs"
+    liste:
+        titre: "Tous les auteurs"
+        titre_plus_de: "Auteurs ayant écrit plus de {nb} livres"
+        ajouter: "Ajouter un auteur"
+        tous: "Tous"
+        plus_de: "Plus de {nb}"
+        vide: "Aucun auteur ne correspond."
+        col_auteur: "Auteur"
+        col_livres: "Livres"
+    fiche:
+        livres: "{count, plural, =0 {Aucun livre} one {# livre} other {# livres}}"
+        aucun_livre: "Cet auteur n'a pas encore de livre."
+        cree_le: "Ajouté le"
+        modifie_le: "Modifié le"
+        retour: "Retour à la liste des auteurs"
+        modifier: "Modifier"
+    ajout:
+        titre: "Ajouter un auteur"
+    edition:
+        titre: "Modifier l'auteur"
+    ajout_succes:
+        titre: "Auteur enregistré"
+        texte: "L'auteur a bien été ajouté."
+        ajouter_livre: "Ajouter un livre"
+    form:
+        prenom: "Prénom"
+        nom: "Nom"
+
+caillou:
+    titre_rubrique: "Cailloux"
+    index:
+        titre: "Les Cailloux"
+        intro: "Deux façons de les découvrir : par les animaux ou par les plantes."
+        faune: "Oiseaux, reptiles, mammifères et créatures marines."
+        flore: "Arbres, palmiers, fougères et mangrove."
+    faune:
+        intro: "Quelques animaux qui vivent sur la terre et dans le lagon."
+    flore:
+        intro: "Quelques plantes que l'on croise de la forêt jusqu'au bord de mer."
+    vide: "Rien à afficher pour le moment."
+
+employe:
+    titre_rubrique: "Employés"
+    ajout:
+        titre: "Ajouter un employé"
+    ajout_succes:
+        titre: "Employé enregistré"
+        texte: "L'employé et son adresse ont bien été enregistrés."
+        ajouter_autre: "Ajouter un autre employé"
+    form:
+        prenom: "Prénom"
+        nom: "Nom"
+        adresse: "Adresse"
+        rue: "Rue"
+        code_postal: "Code postal"
+        ville: "Ville"
+        pays: "Pays"

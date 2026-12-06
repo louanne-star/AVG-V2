@@ -1,0 +1,7 @@
+<header>
+    <a href="{{ path('home') }}">
+        <img src="{{ asset('images/logo.svg') }}" alt="logo" width="56" height="56">
+        {{ 'site.nom'|trans }}
+    </a>
+    {{ include('fragments/_langues.html.twig') }}
+</header>

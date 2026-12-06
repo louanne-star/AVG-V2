@@ -1,0 +1,10 @@
+{% extends 'livre/base_livre.html.twig' %}
+
+{% block title %}{{ 'livre.nombre.titre'|trans }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    <h1>{{ 'livre.nombre.titre'|trans }}</h1>
+    <p>{{ 'livre.nombre.texte'|trans({count: nombre}) }}</p>
+
+    <p><a href="{{ path('livre_liste') }}">{{ 'livre.fiche.retour'|trans }}</a></p>
+{% endblock %}

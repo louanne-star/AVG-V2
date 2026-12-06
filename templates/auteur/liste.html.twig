@@ -1,0 +1,38 @@
+{% extends 'auteur/base_auteur.html.twig' %}
+
+{% block title %}{{ 'auteur.liste.titre'|trans }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    {% if nb_min is not null %}
+        <h1>{{ 'auteur.liste.titre_plus_de'|trans({nb: nb_min}) }}</h1>
+    {% else %}
+        <h1>{{ 'auteur.liste.titre'|trans }}</h1>
+    {% endif %}
+
+    <p><a href="{{ path('auteur_ajout') }}">{{ 'auteur.liste.ajouter'|trans }}</a></p>
+
+    {# liens pour la requête perso 2 #}
+    <p>
+        <a href="{{ path('auteur_liste') }}">{{ 'auteur.liste.tous'|trans }}</a>
+        {% for n in 1..4 %}
+            - <a href="{{ path('auteur_recherche_nb_livres', {nb: n}) }}">{{ 'auteur.liste.plus_de'|trans({nb: n}) }}</a>
+        {% endfor %}
+    </p>
+
+    <table>
+        <tr>
+            <th>{{ 'auteur.liste.col_auteur'|trans }}</th>
+            <th>{{ 'auteur.liste.col_livres'|trans }}</th>
+        </tr>
+        {% for auteur in auteurs %}
+            <tr>
+                <td><a href="{{ path('auteur_fiche', {slug: auteur.slug}) }}">{{ auteur }}</a></td>
+                <td>{{ auteur.livres|length }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="2">{{ 'auteur.liste.vide'|trans }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

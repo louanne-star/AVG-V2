@@ -1,0 +1,11 @@
+{% extends 'marque_pages/base_marque_pages.html.twig' %}
+
+{% block title %}{{ 'bookmark.ajout.titre'|trans }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    <h1>{{ 'bookmark.ajout.titre'|trans }}</h1>
+
+    {{ form(form) }}
+
+    <p><a href="{{ path('marque_pages_liste') }}">{{ 'bookmark.detail.retour'|trans }}</a></p>
+{% endblock %}

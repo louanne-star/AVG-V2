@@ -1,0 +1,48 @@
+{% extends 'livre/base_livre.html.twig' %}
+
+{% block title %}{{ 'livre.liste.titre'|trans }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    {% if lettre %}
+        <h1>{{ 'livre.liste.titre_lettre'|trans({lettre: lettre}) }}</h1>
+    {% else %}
+        <h1>{{ 'livre.liste.titre'|trans }}</h1>
+    {% endif %}
+
+    <p>
+        <a href="{{ path('livre_ajout') }}">{{ 'livre.liste.ajouter_livre'|trans }}</a>
+        -
+        <a href="{{ path('auteur_ajout') }}">{{ 'livre.liste.ajouter_auteur'|trans }}</a>
+        -
+        <a href="{{ path('livre_nombre') }}">{{ 'livre.liste.voir_total'|trans }}</a>
+    </p>
+
+    {# liens pour la requête perso 1 #}
+    <p>
+        <a href="{{ path('livre_liste') }}">{{ 'livre.liste.toutes'|trans }}</a>
+        {% for l in 'A'..'Z' %}
+            <a href="{{ path('livre_recherche_lettre', {lettre: l}) }}">{{ l }}</a>
+        {% endfor %}
+    </p>
+
+    <table>
+        <tr>
+            <th>{{ 'livre.liste.col_titre'|trans }}</th>
+            <th>{{ 'livre.liste.col_auteur'|trans }}</th>
+            <th>{{ 'livre.liste.col_annee'|trans }}</th>
+            <th>{{ 'livre.liste.col_pages'|trans }}</th>
+        </tr>
+        {% for livre in livres %}
+            <tr>
+                <td><a href="{{ path('livre_fiche', {slug: livre.slug}) }}">{{ livre.titre }}</a></td>
+                <td>{{ livre.auteur }}</td>
+                <td>{{ livre.anneeParution }}</td>
+                <td>{{ livre.nbPages }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">{{ 'livre.liste.vide'|trans }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

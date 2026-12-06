@@ -1,0 +1,11 @@
+{% extends 'auteur/base_auteur.html.twig' %}
+
+{% block title %}{{ 'auteur.edition.titre'|trans }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    <h1>{{ 'auteur.edition.titre'|trans }}</h1>
+
+    {{ form(form) }}
+
+    <p><a href="{{ path('auteur_fiche', {slug: auteur.slug}) }}">{{ 'form.annuler'|trans }}</a></p>
+{% endblock %}

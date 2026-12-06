@@ -1,0 +1,148 @@
+site:
+    nom: "Symfony in all its states!"
+    createur: "Site created by {nom} in {annee}"
+
+nav:
+    accueil: "Home"
+    marque_pages: "Bookmarks"
+    livres: "Books"
+    auteurs: "Authors"
+    cailloux: "Cailloux"
+    faune: "Fauna"
+    flore: "Flora"
+
+form:
+    valider: "Save"
+    annuler: "Discard changes"
+
+accueil:
+    titre: "Welcome to Symfony in all its states!"
+    intro: "A site to learn Symfony step by step: bookmarks, books and their authors, and a tour of the Cailloux, with their fauna and flora."
+    marque_pages: "Web addresses to keep at hand, with their keywords."
+    livres: "The library's books, sorted by title, and their authors."
+    cailloux: "Photos and texts about fauna and flora."
+
+bookmark:
+    titre_rubrique: "Bookmarks"
+    liste:
+        titre: "My bookmarks"
+        ajouter: "Add a bookmark"
+        vide: "No bookmarks yet."
+    detail:
+        titre: "Bookmark details"
+        libelle: "Label"
+        valeur: "Value"
+        url: "Address"
+        cree_le: "Created on"
+        commentaire: "Comment"
+        mots_cles: "Keywords"
+        retour: "Back to the list"
+        modifier: "Edit"
+    ajout:
+        titre: "Add a bookmark"
+    edition:
+        titre: "Edit the bookmark"
+    form:
+        url: "Website address"
+        commentaire: "Comment (optional)"
+        mots_cles: "Keywords"
+
+livre:
+    titre_rubrique: "Books"
+    liste:
+        titre: "All books"
+        titre_lettre: "Books whose title starts with {lettre}"
+        ajouter_livre: "Add a book"
+        ajouter_auteur: "Add an author"
+        toutes: "All"
+        voir_total: "See the total number of books in the database"
+        vide: "No matching books."
+        col_titre: "Title"
+        col_auteur: "Author"
+        col_annee: "Year"
+        col_pages: "Pages"
+    fiche:
+        auteur: "Author"
+        annee: "Year of publication"
+        nb_pages: "Number of pages"
+        cree_le: "Added on"
+        modifie_le: "Edited on"
+        retour: "Back to the list"
+        modifier: "Edit"
+    ajout:
+        titre: "Add a book"
+    edition:
+        titre: "Edit the book"
+    ajout_succes:
+        titre: "Book saved"
+        texte: "The book has been added to the library."
+        ajouter_autre: "Add another book"
+    nombre:
+        titre: "Number of books"
+        texte: "{count, plural, =0 {There are no books in the database.} one {# book is in the database.} other {# books are in the database.}}"
+    form:
+        titre: "Title"
+        annee: "Year of publication"
+        nb_pages: "Number of pages"
+        auteur: "Author"
+        auteur_placeholder: "Choose an author"
+
+auteur:
+    titre_rubrique: "Authors"
+    liste:
+        titre: "All authors"
+        titre_plus_de: "Authors who wrote more than {nb} books"
+        ajouter: "Add an author"
+        tous: "All"
+        plus_de: "More than {nb}"
+        vide: "No matching authors."
+        col_auteur: "Author"
+        col_livres: "Books"
+    fiche:
+        livres: "{count, plural, =0 {No books} one {# book} other {# books}}"
+        aucun_livre: "This author has no books yet."
+        cree_le: "Added on"
+        modifie_le: "Edited on"
+        retour: "Back to the authors"
+        modifier: "Edit"
+    ajout:
+        titre: "Add an author"
+    edition:
+        titre: "Edit the author"
+    ajout_succes:
+        titre: "Author saved"
+        texte: "The author has been added."
+        ajouter_livre: "Add a book"
+    form:
+        prenom: "First name"
+        nom: "Last name"
+
+caillou:
+    titre_rubrique: "Cailloux"
+    index:
+        titre: "The Cailloux"
+        intro: "Two ways to explore them: through animals or through plants."
+        faune: "Birds, reptiles, mammals and sea creatures."
+        flore: "Trees, palms, ferns and mangrove."
+    faune:
+        intro: "A few animals that live on land and in the lagoon."
+    flore:
+        intro: "A few plants you meet from the forest to the seashore."
+    vide: "Nothing to show yet."
+
+employe:
+    titre_rubrique: "Employees"
+    ajout:
+        titre: "Add an employee"
+    ajout_succes:
+        titre: "Employee saved"
+        texte: "The employee and their address have been saved."
+        ajouter_autre: "Add another employee"
+    form:
+        prenom: "First name"
+        nom: "Last name"
+        adresse: "Address"
+        rue: "Street"
+        code_postal: "Postal code"
+        ville: "City"
+        pays: "Country"

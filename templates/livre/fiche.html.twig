@@ -1,0 +1,36 @@
+{% extends 'livre/base_livre.html.twig' %}
+
+{% block title %}{{ livre.titre }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    <h1>{{ livre.titre }}</h1>
+
+    <table>
+        <tr>
+            <td>{{ 'livre.fiche.auteur'|trans }}</td>
+            <td><a href="{{ path('auteur_fiche', {slug: livre.auteur.slug}) }}">{{ livre.auteur }}</a></td>
+        </tr>
+        <tr>
+            <td>{{ 'livre.fiche.annee'|trans }}</td>
+            <td>{{ livre.anneeParution }}</td>
+        </tr>
+        <tr>
+            <td>{{ 'livre.fiche.nb_pages'|trans }}</td>
+            <td>{{ livre.nbPages }}</td>
+        </tr>
+        <tr>
+            <td>{{ 'livre.fiche.cree_le'|trans }}</td>
+            <td>{{ livre.createdAt|date }}</td>
+        </tr>
+        <tr>
+            <td>{{ 'livre.fiche.modifie_le'|trans }}</td>
+            <td>{{ livre.updatedAt|date }}</td>
+        </tr>
+    </table>
+
+    <p>
+        <a href="{{ path('livre_liste') }}">{{ 'livre.fiche.retour'|trans }}</a>
+        -
+        <a href="{{ path('livre_edition', {slug: livre.slug}) }}">{{ 'livre.fiche.modifier'|trans }}</a>
+    </p>
+{% endblock %}

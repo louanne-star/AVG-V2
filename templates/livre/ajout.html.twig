@@ -1,0 +1,11 @@
+{% extends 'livre/base_livre.html.twig' %}
+
+{% block title %}{{ 'livre.ajout.titre'|trans }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    <h1>{{ 'livre.ajout.titre'|trans }}</h1>
+
+    {{ form(form) }}
+
+    <p><a href="{{ path('livre_liste') }}">{{ 'livre.fiche.retour'|trans }}</a></p>
+{% endblock %}

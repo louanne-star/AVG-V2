@@ -1,0 +1,8 @@
+{% extends 'employe/base_employe.html.twig' %}
+
+{% block page %}
+    <h1>{{ 'employe.ajout_succes.titre'|trans }}</h1>
+    <p>{{ 'employe.ajout_succes.texte'|trans }}</p>
+
+    <p><a href="{{ path('employe_ajout') }}">{{ 'employe.ajout_succes.ajouter_autre'|trans }}</a></p>
+{% endblock %}

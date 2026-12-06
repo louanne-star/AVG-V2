@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ 'site.nom'|trans }}{% endblock %}</title>
+    <link rel="icon" href="{{ asset('images/logo.svg') }}">
+    {% block stylesheets %}
+        <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    {% endblock %}
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
+</head>
+<body>
+    {{ include('fragments/_en_tete.html.twig') }}
+    {{ include('fragments/_navigation.html.twig') }}
+
+    <main>
+        {% block contenu %}{% endblock %}
+    </main>
+
+    {{ include('fragments/_pied_de_page.html.twig') }}
+</body>
+</html>

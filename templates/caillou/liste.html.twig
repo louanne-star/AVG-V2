@@ -1,0 +1,16 @@
+{% extends 'caillou/base_caillou.html.twig' %}
+
+{% block title %}{{ ('nav.' ~ categorie)|trans }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    <h1>{{ ('nav.' ~ categorie)|trans }}</h1>
+    <p>{{ ('caillou.' ~ categorie ~ '.intro')|trans }}</p>
+
+    {% for caillou in cailloux %}
+        {{ include('caillou/_carte.html.twig') }}
+    {% else %}
+        <p>{{ 'caillou.vide'|trans }}</p>
+    {% endfor %}
+
+    <p><a href="{{ path('caillou_index') }}">{{ 'caillou.titre_rubrique'|trans }}</a></p>
+{% endblock %}

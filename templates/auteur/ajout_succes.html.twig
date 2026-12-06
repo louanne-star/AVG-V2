@@ -1,0 +1,14 @@
+{% extends 'auteur/base_auteur.html.twig' %}
+
+{% block title %}{{ 'auteur.ajout_succes.titre'|trans }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    <h1>{{ 'auteur.ajout_succes.titre'|trans }}</h1>
+    <p>{{ 'auteur.ajout_succes.texte'|trans }}</p>
+
+    <p>
+        <a href="{{ path('auteur_liste') }}">{{ 'auteur.fiche.retour'|trans }}</a>
+        -
+        <a href="{{ path('livre_ajout') }}">{{ 'auteur.ajout_succes.ajouter_livre'|trans }}</a>
+    </p>
+{% endblock %}

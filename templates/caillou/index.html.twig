@@ -1,0 +1,11 @@
+{% extends 'caillou/base_caillou.html.twig' %}
+
+{% block page %}
+    <h1>{{ 'caillou.index.titre'|trans }}</h1>
+    <p>{{ 'caillou.index.intro'|trans }}</p>
+
+    <ul>
+        <li><a href="{{ path('caillou_faune') }}">{{ 'nav.faune'|trans }}</a> : {{ 'caillou.index.faune'|trans }}</li>
+        <li><a href="{{ path('caillou_flore') }}">{{ 'nav.flore'|trans }}</a> : {{ 'caillou.index.flore'|trans }}</li>
+    </ul>
+{% endblock %}

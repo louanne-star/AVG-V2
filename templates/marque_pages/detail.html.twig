@@ -1,0 +1,40 @@
+{% extends 'marque_pages/base_marque_pages.html.twig' %}
+
+{% block title %}{{ 'bookmark.detail.titre'|trans }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    <h1>{{ 'bookmark.detail.titre'|trans }}</h1>
+
+    <table>
+        <tr>
+            <th>{{ 'bookmark.detail.libelle'|trans }}</th>
+            <th>{{ 'bookmark.detail.valeur'|trans }}</th>
+        </tr>
+        <tr>
+            <td>Id</td>
+            <td>{{ bookmark.id }}</td>
+        </tr>
+        <tr>
+            <td>{{ 'bookmark.detail.url'|trans }}</td>
+            <td><a href="{{ bookmark.url }}">{{ bookmark.url }}</a></td>
+        </tr>
+        <tr>
+            <td>{{ 'bookmark.detail.cree_le'|trans }}</td>
+            <td>{{ bookmark.createdAt|date }}</td>
+        </tr>
+        <tr>
+            <td>{{ 'bookmark.detail.commentaire'|trans }}</td>
+            <td>{{ bookmark.comment }}</td>
+        </tr>
+        <tr>
+            <td>{{ 'bookmark.detail.mots_cles'|trans }}</td>
+            <td>{{ include('marque_pages/_mots_cles.html.twig') }}</td>
+        </tr>
+    </table>
+
+    <p>
+        <a href="{{ path('marque_pages_liste') }}">{{ 'bookmark.detail.retour'|trans }}</a>
+        -
+        <a href="{{ path('marque_pages_edition', {id: bookmark.id}) }}">{{ 'bookmark.detail.modifier'|trans }}</a>
+    </p>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'auteur/base_auteur.html.twig' %}
+
+{% block title %}{{ auteur }} – {{ parent() }}{% endblock %}
+
+{% block page %}
+    <h1>{{ auteur }}</h1>
+
+    <h2>{{ 'auteur.fiche.livres'|trans({count: auteur.livres|length}) }}</h2>
+    <ul>
+        {% for livre in auteur.livres %}
+            <li><a href="{{ path('livre_fiche', {slug: livre.slug}) }}">{{ livre.titre }}</a> ({{ livre.anneeParution }})</li>
+        {% else %}
+            <li>{{ 'auteur.fiche.aucun_livre'|trans }}</li>
+        {% endfor %}
+    </ul>
+
+    <p>{{ 'auteur.fiche.cree_le'|trans }} : {{ auteur.createdAt|date }}</p>
+    <p>{{ 'auteur.fiche.modifie_le'|trans }} : {{ auteur.updatedAt|date }}</p>
+
+    <p>
+        <a href="{{ path('auteur_liste') }}">{{ 'auteur.fiche.retour'|trans }}</a>
+        -
+        <a href="{{ path('auteur_edition', {slug: auteur.slug}) }}">{{ 'auteur.fiche.modifier'|trans }}</a>
+    </p>
+{% endblock %}

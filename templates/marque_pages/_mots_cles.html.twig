@@ -1,0 +1,3 @@
+{% for mot_cle in bookmark.motCles %}
+    {{ mot_cle.libelle }}{% if not loop.last %}, {% endif %}
+{% endfor %}

@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'auteur.titre_rubrique'|trans }} – {{ parent() }}{% endblock %}
+
+{% block contenu %}
+    <section>
+        {% block page %}{% endblock %}
+    </section>
+{% endblock %}

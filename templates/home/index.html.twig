@@ -1,0 +1,12 @@
+{% extends 'home/base_accueil.html.twig' %}
+
+{% block page %}
+    <h1>{{ 'accueil.titre'|trans }}</h1>
+    <p>{{ 'accueil.intro'|trans }}</p>
+
+    <ul>
+        <li><a href="{{ path('marque_pages_liste') }}">{{ 'nav.marque_pages'|trans }}</a> : {{ 'accueil.marque_pages'|trans }}</li>
+        <li><a href="{{ path('livre_liste') }}">{{ 'nav.livres'|trans }}</a> : {{ 'accueil.livres'|trans }}</li>
+        <li><a href="{{ path('caillou_index') }}">{{ 'nav.cailloux'|trans }}</a> : {{ 'accueil.cailloux'|trans }}</li>
+    </ul>
+{% endblock %}

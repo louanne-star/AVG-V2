@@ -1,0 +1,81 @@
+# Création du projet (version 7.4 avec tout le pack webapp)
+symfony new avengers_lou-anne --version="7.4.*" --webapp
+cd avengers_lou-anne
+
+# Bundles en plus : les fixtures et Gedmo (pour les slugs et les dates automatiques)
+composer require --dev orm-fixtures
+composer require stof/doctrine-extensions-bundle
+
+# Création de la base
+php bin/console doctrine:database:create
+
+# Les contrôleurs
+php bin/console make:controller HomeController
+php bin/console make:controller MarquePagesController
+php bin/console make:controller LivreController
+php bin/console make:controller AuteurController
+php bin/console make:controller CaillouController
+php bin/console make:controller EmployeController
+
+# Les entités
+php bin/console make:entity Bookmark
+php bin/console make:entity MotCle
+php bin/console make:entity Auteur
+php bin/console make:entity Livre
+php bin/console make:entity Caillou
+php bin/console make:entity Adresse
+php bin/console make:entity Employe
+
+# Les fixtures (test)
+php bin/console make:fixtures MotCleFixtures
+php bin/console make:fixtures BookmarkFixtures
+php bin/console make:fixtures AuteurFixtures
+php bin/console make:fixtures LivreFixtures
+php bin/console make:fixtures CaillouFixtures
+
+# Les formulaires 
+php bin/console make:form
+
+# Pour vérifier les routes et les traductions
+php bin/console debug:router
+php bin/console debug:translation fr
+
+# Lancer le site (http://localhost:8000)
+symfony server:start
+
+
+# ---------- mise à jour de la base ----------
+
+# 1. Utilisateur dédié à la base (AVdJ 4)
+# Dans phpMyAdmin, connectée en root, onglet SQL :
+#   CREATE USER 'avengers_lou'@'localhost' IDENTIFIED BY 'Avengers2026';
+#   GRANT ALL PRIVILEGES ON `avengers_lou-anne`.* TO 'avengers_lou'@'localhost';
+#   FLUSH PRIVILEGES;
+# Puis dans .env.local : DATABASE_URL="mysql://avengers_lou:Avengers2026@127.0.0.1:8889/avengers_lou-anne?serverVersion=8.0.40&charset=utf8mb4"
+
+# 2. symfony arrive à se connecter avec ce nouvel user
+php bin/console dbal:run-sql "SELECT CURRENT_USER()"
+
+# 3. Créer la migration à partir des entités
+# (elle supprime aussi les anciennes tables en anglais : author, book, keyword, link...)
+php bin/console make:migration
+
+# 4. Appliquer la migration à la base
+php bin/console doctrine:migrations:migrate
+
+# 5. Enlever de l'historique les anciennes migrations dont les fichiers n'existent plus
+# (sinon il y a un warning à chaque migrate)
+php bin/console doctrine:migrations:version "DoctrineMigrations\Version20260223234110" --delete
+php bin/console doctrine:migrations:version "DoctrineMigrations\Version20260316002419" --delete
+php bin/console doctrine:migrations:version "DoctrineMigrations\Version20260316004402" --delete
+php bin/console doctrine:migrations:version "DoctrineMigrations\Version20260318003524" --delete
+php bin/console doctrine:migrations:version "DoctrineMigrations\Version20260324031613" --delete
+
+# 6. Vérifier que la base correspond bien aux entités
+php bin/console doctrine:schema:validate
+
+# 7. Remplir la base avec les fixtures
+php bin/console doctrine:fixtures:load
+
+# 8. Export de la base pour le rendu
+# phpMyAdmin > base avengers_lou-anne > Exporter (fichier avengers_lou-anne.sql)

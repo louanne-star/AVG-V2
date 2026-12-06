@@ -1,0 +1,8 @@
+{# on reste sur la même page, on change juste la langue #}
+{% if app.current_route %}
+    <p class="langues">
+        <a href="{{ path(app.current_route, app.current_route_parameters|merge({'_locale': 'fr'})) }}">FR</a>
+        |
+        <a href="{{ path(app.current_route, app.current_route_parameters|merge({'_locale': 'en'})) }}">EN</a>
+    </p>
+{% endif %}
